@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?> <!-- Declares this file as an XML document encoded with UTF-8. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"> <!-- Opens the Android manifest and declares the Android XML namespace. -->
+
+    <!-- Allows the app to read the user's phone contacts after runtime permission approval. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" /> <!-- Declares the sensitive contacts permission needed by ContentResolver. -->
+
+    <!-- Allows the app to communicate with the remote PHP backend using Retrofit. -->
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- Declares the network permission needed for HTTP requests. -->
+
+    <!-- Defines the Android application and keeps cleartext HTTP enabled for this local educational server. -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NumberBook"
+        android:usesCleartextTraffic="true"> <!-- Allows HTTP during the lab because the sample URL is not HTTPS. -->
+
+        <!-- Declares MainActivity as the screen launched from the device launcher. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"> <!-- Exports this activity because it has a launcher intent filter. -->
+
+            <!-- Marks this activity as the app entry point. -->
+            <intent-filter> <!-- Opens the launcher intent filter. -->
+                <action android:name="android.intent.action.MAIN" /> <!-- Tells Android this activity is the main entry point. -->
+                <category android:name="android.intent.category.LAUNCHER" /> <!-- Shows the app icon in the launcher. -->
+            </intent-filter> <!-- Closes the launcher intent filter. -->
+        </activity> <!-- Closes the MainActivity declaration. -->
+    </application> <!-- Closes the application declaration. -->
+
+</manifest> <!-- Closes the Android manifest. -->

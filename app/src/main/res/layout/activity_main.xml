@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?> <!-- Declares the layout file as UTF-8 XML. -->
+<!-- Root vertical layout keeps the beginner interface simple and stacked from top to bottom. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"> <!-- Adds inner spacing around all controls. -->
+
+    <!-- Button used to request permission and load local phone contacts. -->
+    <Button
+        android:id="@+id/btnLoadContacts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Charger les contacts" /> <!-- Shows the load contacts action in French. -->
+
+    <!-- Button used to send loaded contacts to the PHP server. -->
+    <Button
+        android:id="@+id/btnSyncContacts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Synchroniser vers le serveur" /> <!-- Shows the synchronization action in French. -->
+
+    <!-- Text field used to type a name or phone number for remote search. -->
+    <EditText
+        android:id="@+id/etKeyword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Rechercher par nom ou numéro"
+        android:inputType="text" /> <!-- Accepts normal text because users may search names or numbers. -->
+
+    <!-- Button used to launch a remote search request. -->
+    <Button
+        android:id="@+id/btnSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Rechercher" /> <!-- Shows the search action in French. -->
+
+    <!-- RecyclerView fills all remaining screen space with contact rows. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewContacts"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" /> <!-- Gives the list the remaining vertical space. -->
+
+</LinearLayout> <!-- Closes the root vertical layout. -->
